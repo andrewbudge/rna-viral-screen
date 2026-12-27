@@ -1,19 +1,28 @@
-# Nextflow runtime state -- regenerated every run, never shared between machines
-.nextflow/
-.nextflow.log*
-work/
-results/
-report.html
-timeline.html
-trace.txt
-dag.html
+# Sprocket runtime state -- regenerated every run, never shared
+out/
 
-# Container images
+# Local sample-specific inputs (use the tracked *.example.* templates;
+# inputs_multi.json / inputs_hpc_template.json are generic and tracked)
+samplesheet.tsv
+inputs.json
+inputs_*.json
+!inputs_multi.json
+!inputs_hpc_template.json
+
+# Generated outputs
+reports/*.xlsx
+results/
+work/
+*.bam
+*.bai
+
+# Container images (build via containers/build.sh)
 *.sif
 *.img
+SHA256SUMS
 
 # Data never belongs in the repo: reads, references and indexes live under
-# --data_dir / --db on whatever machine is running.
+# the data/db root on whatever machine is running.
 *.fastq
 *.fastq.gz
 *.fq
@@ -22,6 +31,11 @@ dag.html
 *.fa
 *.fna
 *.faa
+*.dmnd
+
+# Python caches
+__pycache__/
+*.pyc
 
 # OS / editor
 .DS_Store

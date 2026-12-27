@@ -1,0 +1,3 @@
+sample_name	raw_fwd_reads	raw_rev_reads
+SAMPLE1	raw/SAMPLE1_1.fastq.gz	raw/SAMPLE1_2.fastq.gz
+SAMPLE2	raw/SAMPLE2_1.fastq.gz	raw/SAMPLE2_2.fastq.gz

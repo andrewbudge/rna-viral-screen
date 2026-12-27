@@ -161,17 +161,17 @@ Decisions made:
   Host is *Cannabis sativa* (142 Cannabaceae + 60 *Cannabis sativa* UniRef90
   best hits). Interpretation rules this batch established:
   - **Genuine, orthogonal-leg-confirmed plant virus signal:**
-    Laney42 = *Clover yellow mosaic virus* RdRp 95.8% id, e=0.0, 6953 bp contig
+    SampleA = *Clover yellow mosaic virus* RdRp 95.8% id, e=0.0, 6953 bp contig
     at cov 59, geNomad agrees (Betaflexiviridae Quinvirinae) — strongest call in
-    the batch; also *Guapo partitivirus* coat 78.3%. Laney34 = *Guapo
-    partitivirus* coat 78.5%, cov 74.6. Laney20 = *Plant associated
+    the batch; also *Guapo partitivirus* coat 78.3%. SampleB = *Guapo
+    partitivirus* coat 78.5%, cov 74.6. SampleC = *Plant associated
     deltapartitivirus 5* / *Marigold cryptic virus* RdRp ~76.8%, cov 686.
-    Laney19 = Partitiviridae RdRp 72%, cov 74.9. Laney40 = Mitoviridae
+    SampleD = Partitiviridae RdRp 72%, cov 74.9. SampleE = Mitoviridae
     (*Cannabis sativa* / *Humulus lupulus* mitovirus 1 RdRp ~47%, cov 28001) —
     plausible; mitoviruses infect plant-pathogenic fungi, so identity is low.
   - **The viroid leg's only hits are Citrus exocortis viroid (CEVd)** —
-    `Laney40_63501` (295 bp, cov 108.6, 196 bp @ 84.7%, e=1.1e-56) and
-    `Laney33_45813` (269 bp, cov 15.0, 32 bp @ 100%, 12% query cov — weak).
+    `SampleE_63501` (295 bp, cov 108.6, 196 bp @ 84.7%, e=1.1e-56) and
+    `SampleF_45813` (269 bp, cov 15.0, 32 bp @ 100%, 12% query cov — weak).
     **Cannabis is not a CEVd host, so this is contamination, not infection.**
     CEVd is the textbook commercial-RNA-kit contaminant; 85% identity over
     196 bp fits a kit-resident lineage that has drifted over years of
@@ -193,11 +193,11 @@ Decisions made:
   - **geNomad "Caudoviricetes" calls with 9–12 hallmarks are unsupported** —
     no RVDB or UniRef90 hit at all on those contigs, which a 15-gene/10-
     hallmark DNA virus could not avoid. The recurring ~10 kb / 15 genes /
-    10 hallmarks contig at cov ~20 (15GGCany7, Laney17, Laney42, 17WC35) plus
-    26 kb / 36 genes / 12 hallmarks (Laney32) is hallmark-driven artefact on
+    10 hallmarks contig at cov ~20 (SampleJ, SampleG, SampleA, SampleI) plus
+    26 kb / 36 genes / 12 hallmarks (SampleH) is hallmark-driven artefact on
     plant chromatin/plastid genes — one UniRef90 hit on such a contig is
     literally *Chromatin-remodeling complex ATPase, Asteraceae, 97.8%*. The
-    *Orthopoxvirus monkeypox* call (Laney20_13, 10131 bp, cov 316) is the same
+    *Orthopoxvirus monkeypox* call (SampleC_13, 10131 bp, cov 316) is the same
     category. Reinforces the standing rule: never read a marker `taxname`
     alone as viral.
   - A useful invariant held throughout: bowtie2 covered 100% of rows, no
@@ -334,5 +334,5 @@ target. Validate publishDir closures + output declarations only at runtime
   `nextflow run andrewbudge/laney_plant_virus_pipeline -latest -r main -resume
   -profile slurm -work-dir "$PVP/nf_work" --data_dir "$PVP"
   --input "$HOME/samplesheet.tsv" --outdir "$PVP/qc_assembly" --db databases`
-- Resources measured on Laney18 (18.2M pairs): FASTP 2m/3GB, SORTMERNA 1h24m/4.5GB.
+- Resources measured on the calibration sample (18.2M pairs): FASTP 2m/3GB, SORTMERNA 1h24m/4.5GB.
   SPADES seeds: 8 cpus/32GB/12h. Log real runtimes in base.config comments.
