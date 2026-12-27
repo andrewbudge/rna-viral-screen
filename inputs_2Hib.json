@@ -1,0 +1,19 @@
+{
+  "rvs.read1": "raw/2Hib_1.fastq.gz",
+  "rvs.read2": "raw/2Hib_2.fastq.gz",
+  "rvs.rrna_ref": "/home/abudge/Databases/smr_v6.0.2_fast_db/smr_v6.0.2_fast_db.fasta",
+  "rvs.sample": "2Hib",
+  "rvs.genomad_db": "/home/abudge/Databases/genomad_db",
+  "rvs.viroid_db": "/home/abudge/Databases/viroid/viroid_db",
+  "rvs.diamond_db": "/home/abudge/Databases/rvdb/prot/U-RVDBv32.0-prot_unique.dmnd",
+  "rvs.uniref50_db": "/home/abudge/Databases/uniref/uniref50.dmnd",
+  "rvs.complete_genomes_db": "/home/abudge/Databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes",
+  "rvs.complete_genomes_fasta": "/home/abudge/Databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes.fna",
+  "rvs.threads": 12,
+  "rvs.fastp_min_length": 40,
+  "rvs.bbduk_k": 31,
+  "rvs.memory_gb": 8,
+  "rvs.viroid_min_length": 150,
+  "rvs.viroid_max_length": 450,
+  "rvs.large_min_length": 500
+}

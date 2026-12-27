@@ -1,0 +1,20 @@
+{
+  "rvs.samplesheet": "/scratch/CHANGE_ME/project/samplesheet.tsv",
+  "rvs.rrna_ref": "/scratch/CHANGE_ME/project/databases/smr_v6.0.2_fast_db/smr_v6.0.2_fast_db.fasta",
+  "rvs.host_type": "plant",
+  "rvs.sif_dir": "/scratch/CHANGE_ME/project/containers",
+  "rvs.genomad_db": "/scratch/CHANGE_ME/project/databases/genomad_db",
+  "rvs.viroid_db": "/scratch/CHANGE_ME/project/databases/viroid/viroid_db",
+  "rvs.diamond_db": "/scratch/CHANGE_ME/project/databases/rvdb/prot/U-RVDBv32.0-prot_unique.dmnd",
+  "rvs.uniref50_db": "/scratch/CHANGE_ME/project/databases/uniref/uniref50.dmnd",
+  "rvs.complete_genomes_db": "/scratch/CHANGE_ME/project/databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes",
+  "rvs.complete_genomes_fasta": "/scratch/CHANGE_ME/project/databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes.fna",
+  "rvs.threads": 12,
+  "rvs.diamond_max_target_seqs": 25,
+  "rvs.fastp_min_length": 40,
+  "rvs.bbduk_k": 31,
+  "rvs.memory_gb": 8,
+  "rvs.viroid_min_length": 150,
+  "rvs.viroid_max_length": 450,
+  "rvs.large_min_length": 500
+}

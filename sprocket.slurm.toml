@@ -1,0 +1,33 @@
+# Slurm + Apptainer sprocket config for HPC deployment.
+# Templated from rna-viral-screen/conf/slurm.config + run.sh (CHPC):
+#   queue/partition notchpeak-guest, account owner-guest,
+#   queueSize 5, apptainer cache on scratch, bind of the scratch root.
+# Copy to sprocket.toml (or pass with -c) and adjust account/partition
+# as allocations change (cf. `mychpc batch`).
+
+[run]
+backend = "hpc"
+experimental_features_enabled = true
+
+[run.task]
+cache = "on"
+
+[run.backends.hpc]
+type = "slurm_apptainer"
+max_concurrency = 5
+default_slurm_partition = { name = "notchpeak-guest" }
+short_task_slurm_partition = { name = "notchpeak-guest" }
+
+[run.backends.hpc.sbatch]
+args = ["--account=owner-guest", "--qos=notchpeak-guest"]
+
+[run.backends.hpc.apptainer]
+executable = "apptainer"
+# Nextflow equivalent: NXF_APPTAINER_CACHEDIR=$SCRATCH/apptainer_nf.
+# Keep off $HOME (quota). NOTE: jobs run on compute nodes where the
+# apptainer module may not be loaded; if `apptainer` is not on PATH
+# there, set executable to the module's full binary path, e.g.
+# executable = "/opt/.../apptainer" after `module load apptainer/1.4.0`
+# on the login node.
+image_cache_dir = "/scratch/general/vast/abudge/plant_virus_pipeline_storage/apptainer_cache"
+extra_args = ["--bind", "/scratch/general/vast/abudge"]

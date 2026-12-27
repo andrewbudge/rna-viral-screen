@@ -1,0 +1,9 @@
+Bootstrap: docker
+From: continuumio/miniconda3:latest
+
+%post
+    conda install -y -c bioconda -c conda-forge bbtools openjdk
+    conda clean -afy
+
+%environment
+    export PATH=/opt/conda/bin:$PATH

@@ -1,5 +1,11 @@
 # AGENTS.md — laney_plant_virus_pipeline (project notes for the coding agent)
 
+> **Superseded:** the Nextflow implementation described below has been replaced
+> by the Sprocket/WDL implementation on this branch (`rvs.wdl` entry point;
+> see README.md). This file is retained as the historical design record —
+> resource measurements, pinned-image rationale, and DB layout contract
+> carried over to the WDL version.
+
 Plant virus DETECTION pipeline for RNA-seq, Nextflow (nf-core-lite layout).
 Owner: Andrew Budge. README.md is .gitignored until release; treat this file
 as the live design record.

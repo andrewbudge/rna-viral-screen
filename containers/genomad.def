@@ -1,0 +1,11 @@
+Bootstrap: docker
+From: continuumio/miniconda3:latest
+
+%post
+    # geNomad pulls tensorflow + mmseqs2; verify on the target partition
+    # (SIMD/AVX sensitivity noted in the Nextflow config).
+    conda install -y -c bioconda -c conda-forge genomad=1.12.0
+    conda clean -afy
+
+%environment
+    export PATH=/opt/conda/bin:$PATH
