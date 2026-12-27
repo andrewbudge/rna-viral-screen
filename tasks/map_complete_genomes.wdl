@@ -5,7 +5,7 @@ task map_complete_genomes {
         File read1
         File read2
         String sample
-        String complete_genomes_fasta = "/home/abudge/Databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes.fna"
+        String complete_genomes_fasta
         Int threads = 12
         Int memory_gb = 16
         String preset = "--very-sensitive-local"

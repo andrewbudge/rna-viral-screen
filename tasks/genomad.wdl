@@ -4,7 +4,7 @@ task genomad {
     input {
         File contigs
         String sample
-        String database = "/home/abudge/Databases/genomad_db"
+        String database
         Int threads = 12
         Int splits = 8
         String sif_dir = "containers"

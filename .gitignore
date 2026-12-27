@@ -10,8 +10,11 @@ sprocket.slurm.toml
 samplesheet.tsv
 inputs.json
 inputs_*.json
-!inputs_multi.json
 !inputs_hpc_template.json
+!inputs.example.json
+
+# Local multi-sample convenience config (untracked — use examples or CLI)
+inputs_multi.json
 
 # Generated outputs
 reports/*.xlsx

@@ -3,7 +3,7 @@ version 1.1
 task diamond_uniref50 {
     input {
         File contigs
-        String uniref50_db = "/home/abudge/Databases/uniref/uniref50.dmnd"
+        String uniref50_db
         String sample
         Float evalue = 1e-5
         Int max_target_seqs = 25

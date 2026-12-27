@@ -3,7 +3,7 @@ version 1.1
 task parse_samplesheet {
     input {
         File samplesheet
-        File script = "/home/abudge/Code/rvs/scripts/parse_samplesheet.py"
+        File script = "scripts/parse_samplesheet.py"
         String sif_dir = "containers"
     }
 

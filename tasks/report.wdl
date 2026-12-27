@@ -17,12 +17,12 @@ task report {
         File recruit_idxstats
         File recruit_coverage
         Array[File] genomad_results
-        File fetch_headers_script = "/home/abudge/Code/rvs/scripts/fetch_headers.py"
-        File report_script = "/home/abudge/Code/rvs/scripts/report.py"
-        File viral_uniref_ids = "/home/abudge/Code/rvs/scripts/uniref50_viral_ids.txt"
-        String rvdb_prot_fasta = "/home/abudge/Databases/rvdb/prot/U-RVDBv32.0-prot_unique.fasta"
-        String uniref50_fasta = "/home/abudge/Databases/uniref/uniref50.fasta.gz"
-        String complete_genomes_fasta = "/home/abudge/Databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes.fna"
+        File fetch_headers_script = "scripts/fetch_headers.py"
+        File report_script = "scripts/report.py"
+        File viral_uniref_ids = "scripts/uniref50_viral_ids.txt"
+        String rvdb_prot_fasta
+        String uniref50_fasta
+        String complete_genomes_fasta
         String sif_dir = "containers"
     }
 

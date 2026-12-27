@@ -5,7 +5,7 @@ task complete_genomes_blastn {
         File contigs
         String sample
         Int threads = 12
-        String database = "/home/abudge/Databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes"
+        String database
         Float evalue = 1e-5
         Int max_target_seqs = 25
         String sif_dir = "containers"

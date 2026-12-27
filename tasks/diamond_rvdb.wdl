@@ -3,7 +3,7 @@ version 1.1
 task diamond_rvdb {
     input {
         File contigs
-        String diamond_db = "/home/abudge/Databases/rvdb/prot/U-RVDBv32.0-prot_unique.dmnd"
+        String diamond_db
         String sample
         Float evalue = 1e-5
         Int max_target_seqs = 25

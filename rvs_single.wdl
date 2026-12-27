@@ -47,12 +47,14 @@ workflow rvs_single {
         String sample
         String host_type = "plant"
         String sif_dir = "containers"
-        String genomad_db = "/home/abudge/Databases/genomad_db"
-        String viroid_db = "/home/abudge/Databases/viroid/viroid_db"
-        String diamond_db = "/home/abudge/Databases/rvdb/prot/U-RVDBv32.0-prot_unique.dmnd"
-        String uniref50_db = "/home/abudge/Databases/uniref/uniref50.dmnd"
-        String complete_genomes_db = "/home/abudge/Databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes"
-        String complete_genomes_fasta = "/home/abudge/Databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes.fna"
+        String genomad_db
+        String viroid_db
+        String diamond_db
+        String uniref50_db
+        String complete_genomes_db
+        String complete_genomes_fasta
+        String rvdb_prot_fasta
+        String uniref50_fasta
         Int threads = 12
         Int diamond_max_target_seqs = 25
         Int fastp_min_length = 40
@@ -187,6 +189,9 @@ workflow rvs_single {
         recruit_idxstats = map_complete_genomes.idxstats,
         recruit_coverage = map_complete_genomes.coverage,
         genomad_results = genomad.results,
+        rvdb_prot_fasta = rvdb_prot_fasta,
+        uniref50_fasta = uniref50_fasta,
+        complete_genomes_fasta = complete_genomes_fasta,
         sif_dir = sif_dir,
     }
 

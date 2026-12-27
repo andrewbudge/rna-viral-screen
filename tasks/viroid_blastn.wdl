@@ -5,7 +5,7 @@ task viroid_blastn {
         File viroid_candidate_contigs
         String sample
         Int threads = 12
-        String database = "/home/abudge/Databases/viroid/viroid_db"
+        String database
         String sif_dir = "containers"
     }
 
