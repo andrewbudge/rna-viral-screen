@@ -1,6 +1,10 @@
 # Sprocket runtime state -- regenerated every run, never shared
 out/
 
+# Local sprocket configs (contain site/account-specific paths)
+sprocket.toml
+sprocket.slurm.toml
+
 # Local sample-specific inputs (use the tracked *.example.* templates;
 # inputs_multi.json / inputs_hpc_template.json are generic and tracked)
 samplesheet.tsv

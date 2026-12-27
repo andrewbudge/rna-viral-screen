@@ -1,8 +1,0 @@
-[run]
-backend = "local"
-
-[run.task]
-cache = "on"
-
-[run.backends.local]
-type = "local"
