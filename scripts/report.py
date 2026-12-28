@@ -185,22 +185,63 @@ def main():
     cov_rows = read_tsv(a.coverage)
     genomad_files = a.genomad_files
     viral_uniref = set(x.strip().replace("UniRef50_", "") for x in open(a.viral_uniref) if x.strip())
-    def load_headers(path):
+
+    # Load parsed header lookups (multi-column from fetch_headers.py).
+    # Format varies by source:
+    #   rvdb:     sseqid  acc  product  organism
+    #   uniref:   sseqid  cluster  protein_name  organism  taxid  repid
+    #   complete: sseqid  acc  title
+    #   recruit:  sseqid  acc  title
+    def load_multi_headers(path, ncols=None):
+        """Return dict sseqid → list of parsed fields.
+        If ncols is given, enforces that many data columns (after sseqid)."""
         d = {}
         if path and os.path.exists(path):
             for line in open(path, encoding="utf-8", errors="replace"):
-                if "\t" in line:
-                    sid, hdr = line.rstrip("\r\n").split("\t", 1)
-                    d[sid] = hdr
+                parts = line.rstrip("\r\n").split("\t")
+                if len(parts) < 2:
+                    continue
+                sid = parts[0]
+                fields = parts[1:]
+                if ncols is not None and len(fields) != ncols:
+                    # Back-compat: old single-column fallback
+                    d[sid] = [""] * (ncols - 1) + [fields[0]]
+                else:
+                    d[sid] = fields
         return d
-    rvdb_hdr = load_headers(a.rvdb_headers)
-    uniref_hdr = load_headers(a.uniref_headers)
-    complete_hdr = load_headers(a.complete_headers)
-    recruit_hdr = load_headers(a.recruit_headers)
-    def rvdb_name(s): return rvdb_hdr.get(s, s)
-    def uniref_name(s): return uniref_hdr.get(s, s)
-    def complete_name(s): return complete_hdr.get(s, s)
-    def recruit_name(s): return recruit_hdr.get(s, s)
+
+    rvdb_hdr = load_multi_headers(a.rvdb_headers, 3)       # acc, product, organism
+    uniref_hdr = load_multi_headers(a.uniref_headers, 5)    # cluster, prot_name, organism, taxid, repid
+    complete_hdr = load_multi_headers(a.complete_headers, 2)  # acc, title
+    recruit_hdr = load_multi_headers(a.recruit_headers, 2)    # acc, title
+
+    def rvdb_info(s):
+        """Return (acc, product, organism); falls back to raw sseqid."""
+        f = rvdb_hdr.get(s)
+        if f:
+            return (f[0], f[1], f[2])
+        return ("", "", s)
+
+    def uniref_info(s):
+        """Return (cluster, prot_name, organism, taxid, repid)."""
+        f = uniref_hdr.get(s)
+        if f:
+            return tuple(f[:5]) if len(f) >= 5 else (f[0] if f else "", "", "", "", "")
+        return (s, "", "", "", "")
+
+    def complete_info(s):
+        """Return (acc, title); falls back to raw sseqid."""
+        f = complete_hdr.get(s)
+        if f:
+            return (f[0], f[1])
+        return ("", s)
+
+    def recruit_info(s):
+        """Return (acc, title); falls back to raw sseqid."""
+        f = recruit_hdr.get(s)
+        if f:
+            return (f[0], f[1])
+        return ("", s)
 
     # Read recruitment against complete genomes: join idxstats + coverage, keep mapped refs only
     recruit_cov = {}
@@ -226,7 +267,8 @@ def main():
         breadth = c[5] if len(c) > 5 else ""
         depth = c[6] if len(c) > 6 else ""
         mapq = c[8] if len(c) > 8 else ""
-        recruit_rows.append([recruit_name(r[0]), reflen, numreads, covbases, breadth, depth, mapq])
+        _acc, _title = recruit_info(r[0])
+        recruit_rows.append([_title or r[0], reflen, numreads, covbases, breadth, depth, mapq])
     recruit_rows.sort(key=lambda x: (-int(x[2]) if str(x[2]).lstrip("-").isdigit() else 0,
                                      -(float(x[4]) if x[4] != "" else -1)))
 
@@ -288,7 +330,7 @@ def main():
             bits, ev = float(r[11]), float(r[10])
         except ValueError:
             continue
-        desc = rvdb_name(r[1])
+        desc = rvdb_info(r[1])[1] or r[1]  # parsed product, fall back to raw sseqid
         if bits >= RVDB_MIN_BITSCORE and ev <= RVDB_MIN_EVALUE and RETRO_KW.search(desc):
             retro[r[0]].append(r)
 
@@ -310,9 +352,12 @@ def main():
             g_score = g_score or float(gp[5])
 
         rv = rvdb_best.get(q)
-        rv_sub, rv_pid, rv_len, rv_ev, rv_bits, rv_scov = "", "", "", "", "", ""
+        rv_sub, rv_org, rv_pid, rv_len, rv_ev, rv_bits, rv_scov = "", "", "", "", "", "", ""
         if rv and len(rv) >= 16:
-            rv_sub, rv_pid, rv_len = rvdb_name(rv[1]), rv[2], rv[3]
+            _rv_acc, _rv_prod, _rv_org_val = rvdb_info(rv[1])
+            rv_sub = _rv_prod or rv[1]
+            rv_org = _rv_org_val
+            rv_pid, rv_len = rv[2], rv[3]
             rv_ev, rv_bits, rv_scov = rv[10], rv[11], rv[14]
             try:
                 if (float(rv[10]) <= RVDB_MIN_EVALUE and float(rv[11]) >= RVDB_MIN_BITSCORE
@@ -325,7 +370,13 @@ def main():
             reasons.append("retrotransposon")
 
         uv = uniref_best.get(q)
-        uv_sub, uv_pid = (uniref_name(uv[1]), uv[2]) if uv else ("", "")
+        if uv:
+            _uv_cl, _uv_pn, _uv_org, _uv_tid, _uv_rid = uniref_info(uv[1])
+            uv_sub = _uv_pn or uv[1]
+            uv_org = _uv_org
+        else:
+            uv_sub, uv_pid, uv_org = "", "", ""
+        uv_pid = uv[2] if uv else ""
         if q in uniref_viral:
             reasons.append("uniref50_viral")
 
@@ -351,23 +402,23 @@ def main():
             q, c.get("length", int(re.search(r"_length_(\d+)_", q).group(1)) if re.search(r"_length_(\d+)_", q) else ""),
             breadth, depth, c.get("mapq", ""),
             g_score, g_taxon, "; ".join(tax_by_contig.get(q, []))[:200],
-            rv_sub, rv_pid, rv_len, rv_ev, rv_bits, rv_scov,
-            len(uniref_viral.get(q, [])), uv_sub, uv_pid, vd_pid,
+            rv_sub, rv_org, rv_pid, rv_len, rv_ev, rv_bits, rv_scov,
+            len(uniref_viral.get(q, [])), uv_sub, uv_org, uv_pid, vd_pid,
             ";".join(sorted(set(reasons))), conf,
             "yes" if (rv_sub and HOST_KW.search(rv_sub)) else "",
             complete_pct.get(q, ""),
         ])
     summary.sort(key=lambda r: (
-        -len(set(r[18].split(";"))),
+        -len(set(r[20].split(";"))),
         -(float(r[5]) if r[5] != "" else -1),
-        -(float(r[12]) if r[12] != "" else -1),
+        -(float(r[13]) if r[13] != "" else -1),
         -(float(r[3]) if r[3] != "" else -1),
     ))
     sum_header = [
         "contig", "length", "bowtie_breadth_pct", "bowtie_depth", "bowtie_mapq",
         "genomad_score", "genomad_taxonomy", "genomad_gene_taxonomy",
-        "rvdb_subject", "rvdb_pident", "rvdb_alnlen", "rvdb_evalue", "rvdb_bitscore", "rvdb_scovhsp",
-        "uniref50_viral_hit_count", "uniref50_best", "uniref50_pident", "viroid_pident",
+        "rvdb_subject", "rvdb_organism", "rvdb_pident", "rvdb_alnlen", "rvdb_evalue", "rvdb_bitscore", "rvdb_scovhsp",
+        "uniref50_viral_hit_count", "uniref50_best", "uniref50_organism", "uniref50_pident", "viroid_pident",
         "inclusion_reasons", "confidence", "likely_host_gene", "complete_genome_pct",
     ]
 
@@ -462,16 +513,25 @@ def main():
     add_sheet(wb, "geNomad_taxonomy", ["contig", "n_genes_with_taxonomy", "agreement", "taxid", "lineage"], tax_rows, max_width=80)
 
     # DIAMOND best-hit sheets
-    dh = ["contig", "subject", "pident", "alnlen", "mismatch", "gapopen", "qstart", "qend", "sstart", "send", "evalue", "bitscore", "qlen", "slen", "qcovhsp", "scovhsp", "qframe"]
-    add_sheet(wb, "RVDB_prot_best", dh,
-              [[rvdb_name(r[1]) if i == 1 else x for i, x in enumerate(r)] for q, r in sorted(rvdb_best.items())],
-              max_width=120)
-    uh = dh + ["viral"]
+    dh = ["contig", "subject", "organism", "pident", "alnlen", "mismatch", "gapopen",
+          "qstart", "qend", "sstart", "send", "evalue", "bitscore", "qlen", "slen",
+          "qcovhsp", "scovhsp", "qframe"]
+    rvdb_rows_best = []
+    for q, r in sorted(rvdb_best.items()):
+        _acc, _prod, _org = rvdb_info(r[1])
+        row = [r[0], _prod or r[1], _org] + list(r[2:])
+        rvdb_rows_best.append(row)
+    add_sheet(wb, "RVDB_prot_best", dh, rvdb_rows_best, max_width=120)
+    uh = ["contig", "subject", "organism", "pident", "alnlen", "mismatch", "gapopen",
+          "qstart", "qend", "sstart", "send", "evalue", "bitscore", "qlen", "slen",
+          "qcovhsp", "scovhsp", "qframe", "viral"]
     urows = []
     for q in sorted(uniref_best):
         r = uniref_best[q]
-        urows.append([uniref_name(r[1]) if i == 1 else x for i, x in enumerate(r)]
-                     + ["yes" if r[1].replace("UniRef50_", "") in viral_uniref else ""])
+        _cl, _pn, _org, _tid, _rid = uniref_info(r[1])
+        urow = [r[0], _pn or r[1], _org] + list(r[2:]) + \
+               ["yes" if r[1].replace("UniRef50_", "") in viral_uniref else ""]
+        urows.append(urow)
     add_sheet(wb, "UniRef50_best", uh, urows, max_width=120)
 
     # Viroid BLASTN (12 std columns)
@@ -482,7 +542,8 @@ def main():
     cgh = ["contig", "subject", "pident", "alnlen", "mismatch", "gapopen", "qstart", "qend", "sstart", "send", "evalue", "bitscore", "qlen", "slen", "qcovhsp", "subject_title", "subject_cov_pct"]
     cgrows = []
     for q, r in sorted(complete_best.items(), key=lambda kv: -subject_cov_pct(kv[1])):
-        title = r[15] if len(r) > 15 and r[15] else complete_name(r[1])
+        _acc, _title = complete_info(r[1])
+        title = r[15] if len(r) > 15 and r[15] else (_title or r[1])
         cgrows.append(list(r[:15]) + [title, round(subject_cov_pct(r), 2)])
     add_sheet(wb, "Complete_genomes_best", cgh, cgrows, max_width=120)
 
