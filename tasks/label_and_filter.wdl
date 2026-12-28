@@ -10,7 +10,7 @@ task label_and_filter {
 
     command <<<
         set -euo pipefail
-        sed 's/^>/>spades_/' "~{spades_contigs}" \
+        sed 's/^>/>~{sample}_spades_/' "~{spades_contigs}" \
           | seqkit seq -m ~{min_length} > "~{sample}_rnaviralspades_contigs.fna"
     >>>
 
