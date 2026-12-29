@@ -34,6 +34,7 @@ workflow rvs {
         Int fastp_min_length = 40
         Int bbduk_k = 31
         Int memory_gb = 8
+        Int bbnorm_memory_gb = 32
         Int viroid_min_length = 150
         Int viroid_max_length = 450
         Int large_min_length = 500
@@ -66,6 +67,7 @@ workflow rvs {
                 fastp_min_length = fastp_min_length,
                 bbduk_k = bbduk_k,
                 memory_gb = memory_gb,
+                bbnorm_memory_gb = bbnorm_memory_gb,
                 viroid_min_length = viroid_min_length,
                 viroid_max_length = viroid_max_length,
                 large_min_length = large_min_length,
@@ -100,6 +102,7 @@ workflow rvs {
             fastp_min_length = fastp_min_length,
             bbduk_k = bbduk_k,
             memory_gb = memory_gb,
+            bbnorm_memory_gb = bbnorm_memory_gb,
             viroid_min_length = viroid_min_length,
             viroid_max_length = viroid_max_length,
             large_min_length = large_min_length,

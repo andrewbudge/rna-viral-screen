@@ -60,6 +60,7 @@ workflow rvs_single {
         Int fastp_min_length = 40
         Int bbduk_k = 31
         Int memory_gb = 8
+        Int bbnorm_memory_gb = 32
         Int viroid_min_length = 150
         Int viroid_max_length = 450
         Int large_min_length = 500
@@ -88,7 +89,7 @@ workflow rvs_single {
         read1 = bbduk.read1_out,
         read2 = bbduk.read2_out,
         sample = sample,
-        memory_gb = memory_gb,
+        memory_gb = bbnorm_memory_gb,
         sif_dir = sif_dir,
     }
 

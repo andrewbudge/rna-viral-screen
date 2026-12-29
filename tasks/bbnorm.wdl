@@ -32,7 +32,7 @@ task bbnorm {
           ecc="~{ecc}" \
           pigz="~{pigz}" \
           unpigz="~{unpigz}" \
-          -Xmx~{memory_gb}g
+          -Xmx~{memory_gb - 4}g
     >>>
 
     output {
