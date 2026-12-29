@@ -17,9 +17,9 @@ task report {
         File recruit_idxstats
         File recruit_coverage
         Array[File] genomad_results
-        File fetch_headers_script = "scripts/fetch_headers.py"
-        File report_script = "scripts/report.py"
-        File viral_uniref_ids = "scripts/uniref50_viral_ids.txt"
+        File fetch_headers_script = "../scripts/fetch_headers.py"
+        File report_script = "../scripts/report.py"
+        File viral_uniref_ids = "../scripts/uniref50_viral_ids.txt"
         String rvdb_prot_fasta
         String uniref50_fasta
         String complete_genomes_fasta
@@ -66,7 +66,7 @@ task report {
     }
 
     runtime {
-        container: "~{sif_dir}/report.sif"
+        container: "file://~{sif_dir}/report.sif"
         cpu: 2
         memory: "8G"
         disks: "local-disk 20 SSD"

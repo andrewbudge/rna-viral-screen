@@ -27,7 +27,7 @@ task genomad {
     }
 
     runtime {
-        container: "~{sif_dir}/genomad.sif"
+        container: "file://~{sif_dir}/genomad.sif"
         cpu: threads
         memory: "40G"
         disks: "local-disk 100 SSD"

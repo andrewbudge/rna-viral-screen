@@ -22,7 +22,7 @@ task collect_reports {
     }
 
     requirements {
-        container: "~{sif_dir}/report.sif"
+        container: "file://~{sif_dir}/report.sif"
         cpu: 1
         memory: "2G"
         disks: "local-disk 10 SSD"

@@ -22,7 +22,7 @@ task rnaviralspades {
     }
 
     runtime {
-        container: "~{sif_dir}/spades.sif"
+        container: "file://~{sif_dir}/spades.sif"
         cpu: threads
         memory: "32G"
         disks: "local-disk 100 SSD"

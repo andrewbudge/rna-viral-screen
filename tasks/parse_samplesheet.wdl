@@ -3,7 +3,7 @@ version 1.1
 task parse_samplesheet {
     input {
         File samplesheet
-        File script = "scripts/parse_samplesheet.py"
+        File script = "../scripts/parse_samplesheet.py"
         String sif_dir = "containers"
     }
 
@@ -19,7 +19,7 @@ task parse_samplesheet {
     }
 
     runtime {
-        container: "~{sif_dir}/report.sif"
+        container: "file://~{sif_dir}/report.sif"
         cpu: 1
         memory: "2G"
         disks: "local-disk 2 SSD"

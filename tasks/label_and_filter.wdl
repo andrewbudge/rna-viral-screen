@@ -19,7 +19,7 @@ task label_and_filter {
     }
 
     runtime {
-        container: "~{sif_dir}/align.sif"
+        container: "file://~{sif_dir}/align.sif"
         cpu: 2
         memory: "2G"
         disks: "local-disk 10 SSD"

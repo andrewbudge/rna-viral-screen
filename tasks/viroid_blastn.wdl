@@ -24,7 +24,7 @@ task viroid_blastn {
     }
 
     runtime {
-        container: "~{sif_dir}/blast.sif"
+        container: "file://~{sif_dir}/blast.sif"
         cpu: threads
         memory: "8G"
         disks: "local-disk 20 SSD"

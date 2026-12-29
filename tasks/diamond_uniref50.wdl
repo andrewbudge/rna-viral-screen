@@ -28,7 +28,7 @@ task diamond_uniref50 {
     }
 
     runtime {
-        container: "~{sif_dir}/diamond.sif"
+        container: "file://~{sif_dir}/diamond.sif"
         cpu: threads
         memory: "32G"
         disks: "local-disk 100 SSD"

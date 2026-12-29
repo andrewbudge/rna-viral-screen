@@ -31,7 +31,7 @@ task bbduk {
     }
 
     runtime {
-        container: "~{sif_dir}/bbtools.sif"
+        container: "file://~{sif_dir}/bbtools.sif"
         cpu: 8
         memory: "~{memory_gb}G"
         disks: "local-disk 50 SSD"

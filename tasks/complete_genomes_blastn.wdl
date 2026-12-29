@@ -28,7 +28,7 @@ task complete_genomes_blastn {
     }
 
     runtime {
-        container: "~{sif_dir}/blast.sif"
+        container: "file://~{sif_dir}/blast.sif"
         cpu: threads
         memory: "16G"
         disks: "local-disk 50 SSD"

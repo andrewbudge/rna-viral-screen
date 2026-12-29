@@ -28,7 +28,7 @@ task bowtie2 {
     }
 
     runtime {
-        container: "~{sif_dir}/align.sif"
+        container: "file://~{sif_dir}/align.sif"
         cpu: threads
         memory: "~{memory_gb}G"
         disks: "local-disk 100 SSD"

@@ -32,7 +32,7 @@ task fastp {
     }
 
     runtime {
-        container: "~{sif_dir}/align.sif"
+        container: "file://~{sif_dir}/align.sif"
         cpu: threads
         memory: "6G"
         disks: "local-disk 20 SSD"
