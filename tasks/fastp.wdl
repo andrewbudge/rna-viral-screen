@@ -7,6 +7,7 @@ task fastp {
         String sample
         Int threads = 12
         Int min_length = 40
+        Int quality = 20
         String sif_dir = "containers"
     }
 
@@ -19,7 +20,8 @@ task fastp {
           -O "~{sample}_2.fq.gz" \
           -w ~{threads} \
           -l ~{min_length} \
-          -2 \
+          --detect_adapter_for_pe \
+          -q ~{quality} \
           --json "~{sample}_fastp.json" \
           --html "~{sample}_fastp.html"
     >>>
