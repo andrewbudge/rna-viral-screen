@@ -114,7 +114,7 @@ workflow rvs {
 
     output {
         Directory reports_dir = select_first([collect_multi.reports_dir, collect_single.reports_dir])
-        Array[String] samples = select_first([parse.sample_names, [select_first([sample])]])
+        Array[String] samples = select_first([parse.sample_names, select_all([sample])])
         Array[File] evidence_xlsx = flatten([select_first([multi_run.evidence_xlsx, []]), select_all([single_run.evidence_xlsx])])
         Array[File] spades_contigs = flatten([select_first([multi_run.spades_contigs, []]), select_all([single_run.spades_contigs])])
         Array[File] bowtie2_coverage = flatten([select_first([multi_run.bowtie2_coverage, []]), select_all([single_run.bowtie2_coverage])])
