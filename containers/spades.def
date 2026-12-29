@@ -2,8 +2,8 @@ Bootstrap: docker
 From: continuumio/miniconda3:latest
 
 %post
-    # 4.0.0 matches the Nextflow pipeline pin (AVX-safe on older nodes);
-    # bump deliberately after testing on the target partition.
+    # 4.0.0 pinned: newer releases require AVX2.
+    # Bump deliberately after testing on target hardware.
     conda install -y -c bioconda -c conda-forge spades=4.0.0
     conda clean -afy
 

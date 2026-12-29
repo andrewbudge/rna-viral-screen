@@ -2,8 +2,8 @@ Bootstrap: docker
 From: continuumio/miniconda3:latest
 
 %post
-    # 2.1.8 matches the previous pipeline pin (AVX-safe on the target partition).
-    conda install -y -c bioconda -c conda-forge diamond=2.1.8
+    # 2.1.8 pinned: newer releases require AVX2.
+    conda install -y -c bioconda -c conda-forge "python=3.12" diamond=2.1.8
     conda clean -afy
 
 %environment
