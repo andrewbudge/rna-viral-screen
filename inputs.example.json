@@ -11,6 +11,7 @@
   "rvs_single.uniref50_db": "/path/to/databases/uniref/uniref50.dmnd",
   "rvs_single.complete_genomes_db": "/path/to/databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes",
   "rvs_single.complete_genomes_fasta": "/path/to/databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes.fna",
+  "rvs_single.complete_genomes_index": "/path/to/databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes.bowtie2",
   "rvs_single.rvdb_prot_fasta": "/path/to/databases/rvdb/prot/U-RVDBv32.0-prot_unique.fasta",
   "rvs_single.uniref50_fasta": "/path/to/databases/uniref/uniref50.fasta.gz",
   "rvs_single.threads": 12,

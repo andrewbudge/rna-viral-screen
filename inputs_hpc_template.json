@@ -9,6 +9,7 @@
   "rvs.uniref50_db": "/scratch/CHANGE_ME/project/databases/uniref/uniref50.dmnd",
   "rvs.complete_genomes_db": "/scratch/CHANGE_ME/project/databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes",
   "rvs.complete_genomes_fasta": "/scratch/CHANGE_ME/project/databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes.fna",
+  "rvs.complete_genomes_index": "/scratch/CHANGE_ME/project/databases/rvdb/nuc/c_rvdb_complete_genomes_blast_db/c_rvdb_v32.1_complete_genomes.bowtie2",
   "rvs.threads": 12,
   "rvs.diamond_max_target_seqs": 25,
   "rvs.fastp_min_length": 40,

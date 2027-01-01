@@ -27,6 +27,7 @@ workflow rvs {
         String uniref50_db
         String complete_genomes_db
         String complete_genomes_fasta
+        String complete_genomes_index
         String rvdb_prot_fasta
         String uniref50_fasta
         Int threads = 12
@@ -60,6 +61,7 @@ workflow rvs {
                 uniref50_db = uniref50_db,
                 complete_genomes_db = complete_genomes_db,
                 complete_genomes_fasta = complete_genomes_fasta,
+                complete_genomes_index = complete_genomes_index,
                 rvdb_prot_fasta = rvdb_prot_fasta,
                 uniref50_fasta = uniref50_fasta,
                 threads = threads,
@@ -95,6 +97,7 @@ workflow rvs {
             uniref50_db = uniref50_db,
             complete_genomes_db = complete_genomes_db,
             complete_genomes_fasta = complete_genomes_fasta,
+            complete_genomes_index = complete_genomes_index,
             rvdb_prot_fasta = rvdb_prot_fasta,
             uniref50_fasta = uniref50_fasta,
             threads = threads,

@@ -5,7 +5,10 @@ task map_complete_genomes {
         File read1
         File read2
         String sample
-        String complete_genomes_fasta
+        # Prefix of a prebuilt bowtie2 index of complete_genomes_fasta
+        # (build once: apptainer exec <sif_dir>/align.sif bowtie2-build
+        # --threads <n> <ref.fasta> <index prefix>).
+        String complete_genomes_index
         Int threads = 12
         Int memory_gb = 16
         String preset = "--very-sensitive-local"
@@ -14,8 +17,12 @@ task map_complete_genomes {
 
     command <<<
         set -euo pipefail
-        bowtie2-build --threads ~{threads} "~{complete_genomes_fasta}" complete_genomes
-        bowtie2 ~{preset} -p ~{threads} -x complete_genomes \
+        if [ ! -e "~{complete_genomes_index}.1.bt2" ] && [ ! -e "~{complete_genomes_index}.1.bt2l" ]; then
+            echo "bowtie2 index not found at prefix: ~{complete_genomes_index}" >&2
+            echo "build it once with: apptainer exec ~{sif_dir}/align.sif bowtie2-build --threads ~{threads} <ref.fasta> ~{complete_genomes_index}" >&2
+            exit 1
+        fi
+        bowtie2 ~{preset} -p ~{threads} -x "~{complete_genomes_index}" \
           -1 "~{read1}" -2 "~{read2}" \
           | samtools sort -@ ~{threads} -o "~{sample}_complete_genomes.bam" -
         samtools index "~{sample}_complete_genomes.bam"

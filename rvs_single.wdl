@@ -53,6 +53,7 @@ workflow rvs_single {
         String uniref50_db
         String complete_genomes_db
         String complete_genomes_fasta
+        String complete_genomes_index
         String rvdb_prot_fasta
         String uniref50_fasta
         Int threads = 12
@@ -127,7 +128,7 @@ workflow rvs_single {
         read1 = fastp.read1_out,
         read2 = fastp.read2_out,
         sample = sample,
-        complete_genomes_fasta = complete_genomes_fasta,
+        complete_genomes_index = complete_genomes_index,
         threads = threads,
         sif_dir = sif_dir,
     }
