@@ -21,7 +21,6 @@ workflow rvs {
         File rrna_ref
         String host_type = "plant"
         String sif_dir = "containers"
-        String genomad_db
         String viroid_db
         String diamond_db
         String uniref50_db
@@ -55,7 +54,6 @@ workflow rvs {
                 rrna_ref = rrna_ref,
                 host_type = host_type,
             sif_dir = sif_dir,
-                genomad_db = genomad_db,
                 viroid_db = viroid_db,
                 diamond_db = diamond_db,
                 uniref50_db = uniref50_db,
@@ -91,7 +89,6 @@ workflow rvs {
             rrna_ref = rrna_ref,
             host_type = host_type,
             sif_dir = sif_dir,
-            genomad_db = genomad_db,
             viroid_db = viroid_db,
             diamond_db = diamond_db,
             uniref50_db = uniref50_db,

@@ -3,7 +3,6 @@
   "rvs.rrna_ref": "/scratch/CHANGE_ME/project/databases/smr_v6.0.2_fast_db/smr_v6.0.2_fast_db.fasta",
   "rvs.host_type": "plant",
   "rvs.sif_dir": "/scratch/CHANGE_ME/project/containers",
-  "rvs.genomad_db": "/scratch/CHANGE_ME/project/databases/genomad_db",
   "rvs.viroid_db": "/scratch/CHANGE_ME/project/databases/viroid/viroid_db",
   "rvs.diamond_db": "/scratch/CHANGE_ME/project/databases/rvdb/prot/U-RVDBv32.0-prot_unique.dmnd",
   "rvs.uniref50_db": "/scratch/CHANGE_ME/project/databases/uniref/uniref50.dmnd",

@@ -47,7 +47,6 @@ workflow rvs_single {
         String sample
         String host_type = "plant"
         String sif_dir = "containers"
-        String genomad_db
         String viroid_db
         String diamond_db
         String uniref50_db
@@ -170,7 +169,6 @@ workflow rvs_single {
 
     call genomad_wdl.genomad as genomad { input:
         contigs = filter_contigs.large_candidates,
-        database = genomad_db,
         sample = sample,
         sif_dir = sif_dir,
     }

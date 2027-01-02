@@ -5,7 +5,6 @@
   "rvs_single.sample": "SAMPLE1",
   "rvs_single.host_type": "plant",
   "rvs_single.sif_dir": "/path/to/containers",
-  "rvs_single.genomad_db": "/path/to/databases/genomad_db",
   "rvs_single.viroid_db": "/path/to/databases/viroid/viroid_db",
   "rvs_single.diamond_db": "/path/to/databases/rvdb/prot/U-RVDBv32.0-prot_unique.dmnd",
   "rvs_single.uniref50_db": "/path/to/databases/uniref/uniref50.dmnd",
